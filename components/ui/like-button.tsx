@@ -13,6 +13,7 @@ type Props = React.JSX.IntrinsicElements["button"] & {
 
 export function LikeButton({
   className,
+  disabled,
   likes,
   liked,
   postId,
@@ -60,7 +61,7 @@ export function LikeButton({
         isLiked && "text-pink-500",
       )}
       onClick={handleLike}
-      disabled={isPending}
+      disabled={disabled || isPending}
     >
       <div className="relative before:absolute before:-inset-2.5 before:rounded-full before:transition-[background-color] group-hover:before:bg-pink-500/10">
         <Heart
