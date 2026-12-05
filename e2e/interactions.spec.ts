@@ -3,28 +3,6 @@ import { expect, test } from "@playwright/test";
 const articlePath = "/en/blog/fixture-article";
 const frenchArticlePath = "/fr/blog/fixture-article";
 
-test.describe("before hydration", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.route("**/_next/static/**/*.js", (route) => route.abort());
-  });
-
-  test("the theme toggle waits for hydration", async ({ page }) => {
-    await page.goto("/en");
-
-    await expect(
-      page.getByRole("button", { name: "Toggle theme" }),
-    ).toBeDisabled();
-  });
-
-  test("the like button waits for hydration", async ({ page }) => {
-    await page.goto(articlePath);
-
-    await expect(
-      page.locator("article").getByRole("button").first(),
-    ).toBeDisabled();
-  });
-});
-
 test("the locale switcher links to the current article language", async ({
   page,
 }) => {

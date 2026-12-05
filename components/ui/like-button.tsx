@@ -3,7 +3,6 @@
 import NumberFlow from "@number-flow/react";
 import { Heart } from "lucide-react";
 import * as React from "react";
-import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
 
 type Props = React.JSX.IntrinsicElements["button"] & {
@@ -20,7 +19,6 @@ export function LikeButton({
   postId,
   ...props
 }: Props) {
-  const hydrated = useHydrated();
   const [isPending, startTransition] = React.useTransition();
   const [currentLikes, setCurrentLikes] = React.useState(likes);
   const [isLiked, setIsLiked] = React.useState(liked);
@@ -63,7 +61,7 @@ export function LikeButton({
         isLiked && "text-pink-500",
       )}
       onClick={handleLike}
-      disabled={disabled || !hydrated || isPending}
+      disabled={disabled || isPending}
     >
       <div className="relative before:absolute before:-inset-2.5 before:rounded-full before:transition-[background-color] group-hover:before:bg-pink-500/10">
         <Heart
