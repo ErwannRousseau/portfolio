@@ -45,7 +45,7 @@ export function PostContent({
                 className="mr-2"
                 likes={data?.likeCount ?? 0}
                 liked={false}
-                postId={data?._id}
+                disabled
               />
             }
           >
