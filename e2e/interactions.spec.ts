@@ -92,7 +92,7 @@ test("a failed like request restores the initial state", async ({ page }) => {
   await expect(likeButton).toContainText("8");
   await expect(likeButton.locator("svg")).toHaveClass(/fill-current/);
   await expect(likeButton).toBeDisabled();
-  expect(requests).toBe(1);
+  await expect.poll(() => requests).toBe(1);
   releaseResponse();
   await expect(likeButton).toContainText("7");
   await expect(likeButton.locator("svg")).not.toHaveClass(/fill-current/);
